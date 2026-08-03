@@ -12,14 +12,14 @@ describe('AuthService', () => {
   let authService: AuthService;
   let prismaService: PrismaService;
 
-  const mockPrismaService = {
+  const mockPrismaService: any = {
     user: {
       findUnique: jest.fn(),
       create: jest.fn(),
     },
     creatorProfile: { create: jest.fn() },
     wallet: { create: jest.fn() },
-    $transaction: jest.fn((callback) => callback(mockPrismaService)),
+    $transaction: jest.fn((callback: any) => callback(mockPrismaService)),
   };
 
   const mockJwtService = {
