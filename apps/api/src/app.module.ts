@@ -8,11 +8,13 @@ import { RedisModule } from './redis/redis.module';
 import { QueuesModule } from './queues/queues.module';
 import { EmailModule } from './providers/email/email.module';
 import { StorageModule } from './providers/storage/storage.module';
+import { PaymentModule } from './providers/payment/payment.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { AuditLogModule } from './modules/audit-logs/audit-log.module';
 import { CreatorProfilesModule } from './modules/creator-profiles/creator-profiles.module';
 import { BrandProfilesModule } from './modules/brand-profiles/brand-profiles.module';
 import { CampaignsModule } from './modules/campaigns/campaigns.module';
+import { WalletModule } from './modules/wallet/wallet.module';
 
 @Module({
   imports: [
@@ -50,6 +52,7 @@ import { CampaignsModule } from './modules/campaigns/campaigns.module';
     // ── Providers ─────────────────────────────────────────────────
     EmailModule,
     StorageModule,
+    PaymentModule,
 
     // ── Feature Modules ───────────────────────────────────────────
     AuditLogModule,
@@ -57,6 +60,7 @@ import { CampaignsModule } from './modules/campaigns/campaigns.module';
     CreatorProfilesModule,
     BrandProfilesModule,
     CampaignsModule,
+    WalletModule,
   ],
 })
 export class AppModule {}
