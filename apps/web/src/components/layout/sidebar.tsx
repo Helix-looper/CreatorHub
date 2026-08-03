@@ -48,15 +48,15 @@ export function Sidebar() {
   const navItems = roleNavItems[user.role] || [];
 
   return (
-    <aside className="w-64 bg-slate-900 border-r border-slate-800 flex flex-col justify-between h-screen sticky top-0">
+    <aside className="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between h-screen sticky top-0">
       <div>
         {/* Brand Logo */}
-        <div className="h-16 flex items-center px-6 border-b border-slate-800">
+        <div className="h-16 flex items-center px-6 border-b border-slate-200 dark:border-slate-800">
           <Link href="/" className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-500 to-violet-500 flex items-center justify-center text-white font-bold">
               C
             </div>
-            <span className="text-lg font-bold text-white tracking-tight">
+            <span className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">
               CreatorHub
             </span>
           </Link>
@@ -64,7 +64,7 @@ export function Sidebar() {
 
         {/* Navigation */}
         <nav className="p-4 space-y-1">
-          <div className="px-3 py-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">
+          <div className="px-3 py-2 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
             {user.role} Navigation
           </div>
           {navItems.map((item) => {
@@ -77,8 +77,8 @@ export function Sidebar() {
                 className={cn(
                   'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
                   isActive
-                    ? 'bg-indigo-600/10 text-indigo-400 border border-indigo-500/20'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50',
+                    ? 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 font-semibold'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/50',
                 )}
               >
                 <Icon className="w-4 h-4" />
@@ -90,24 +90,24 @@ export function Sidebar() {
       </div>
 
       {/* User Footer */}
-      <div className="p-4 border-t border-slate-800">
+      <div className="p-4 border-t border-slate-200 dark:border-slate-800">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 font-semibold border border-slate-700">
+            <div className="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 font-semibold border border-slate-200 dark:border-slate-700">
               {user.email[0].toUpperCase()}
             </div>
             <div className="overflow-hidden">
-              <p className="text-sm font-medium text-slate-200 truncate">
+              <p className="text-sm font-medium text-slate-800 dark:text-slate-200 truncate">
                 {user.email}
               </p>
-              <p className="text-xs text-slate-400 font-mono uppercase">
+              <p className="text-xs text-slate-500 dark:text-slate-400 font-mono uppercase">
                 {user.role}
               </p>
             </div>
           </div>
           <button
             onClick={() => logout()}
-            className="text-slate-400 hover:text-red-400 p-2 rounded-lg hover:bg-slate-800 transition-colors"
+            className="text-slate-500 dark:text-slate-400 hover:text-red-500 dark:hover:text-red-400 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
             title="Logout"
           >
             <LogOut className="w-4 h-4" />
