@@ -7,8 +7,11 @@ import { PrismaModule } from './prisma/prisma.module';
 import { RedisModule } from './redis/redis.module';
 import { QueuesModule } from './queues/queues.module';
 import { EmailModule } from './providers/email/email.module';
+import { StorageModule } from './providers/storage/storage.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { AuditLogModule } from './modules/audit-logs/audit-log.module';
+import { CreatorProfilesModule } from './modules/creator-profiles/creator-profiles.module';
+import { BrandProfilesModule } from './modules/brand-profiles/brand-profiles.module';
 
 @Module({
   imports: [
@@ -45,10 +48,13 @@ import { AuditLogModule } from './modules/audit-logs/audit-log.module';
 
     // ── Providers ─────────────────────────────────────────────────
     EmailModule,
+    StorageModule,
 
     // ── Feature Modules ───────────────────────────────────────────
     AuditLogModule,
     AuthModule,
+    CreatorProfilesModule,
+    BrandProfilesModule,
   ],
 })
 export class AppModule {}
