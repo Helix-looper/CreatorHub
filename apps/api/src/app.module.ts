@@ -16,6 +16,8 @@ import { BrandProfilesModule } from './modules/brand-profiles/brand-profiles.mod
 import { CampaignsModule } from './modules/campaigns/campaigns.module';
 import { WalletModule } from './modules/wallet/wallet.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
+import { AnalyticsModule } from './modules/analytics/analytics.module';
+import { AdminModule } from './modules/admin/admin.module';
 
 @Module({
   imports: [
@@ -63,6 +65,8 @@ import { NotificationsModule } from './modules/notifications/notifications.modul
     CampaignsModule,
     WalletModule,
     NotificationsModule,
+    AnalyticsModule,
+    AdminModule,
   ],
 })
 export class AppModule {}
