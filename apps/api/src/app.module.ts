@@ -12,6 +12,7 @@ import { AuthModule } from './modules/auth/auth.module';
 import { AuditLogModule } from './modules/audit-logs/audit-log.module';
 import { CreatorProfilesModule } from './modules/creator-profiles/creator-profiles.module';
 import { BrandProfilesModule } from './modules/brand-profiles/brand-profiles.module';
+import { CampaignsModule } from './modules/campaigns/campaigns.module';
 
 @Module({
   imports: [
@@ -55,6 +56,7 @@ import { BrandProfilesModule } from './modules/brand-profiles/brand-profiles.mod
     AuthModule,
     CreatorProfilesModule,
     BrandProfilesModule,
+    CampaignsModule,
   ],
 })
 export class AppModule {}
