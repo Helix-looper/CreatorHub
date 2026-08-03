@@ -6,6 +6,9 @@ import { validateEnv } from './config/env.validation';
 import { PrismaModule } from './prisma/prisma.module';
 import { RedisModule } from './redis/redis.module';
 import { QueuesModule } from './queues/queues.module';
+import { EmailModule } from './providers/email/email.module';
+import { AuthModule } from './modules/auth/auth.module';
+import { AuditLogModule } from './modules/audit-logs/audit-log.module';
 
 @Module({
   imports: [
@@ -40,8 +43,12 @@ import { QueuesModule } from './queues/queues.module';
     RedisModule,
     QueuesModule,
 
+    // ── Providers ─────────────────────────────────────────────────
+    EmailModule,
+
     // ── Feature Modules ───────────────────────────────────────────
-    // These will be added as each milestone is implemented
+    AuditLogModule,
+    AuthModule,
   ],
 })
 export class AppModule {}

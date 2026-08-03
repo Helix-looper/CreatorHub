@@ -6,7 +6,7 @@ import {
 } from '@nestjs/common';
 import { Observable } from 'rxjs';
 import { Request } from 'express';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'crypto';
 
 @Injectable()
 export class RequestIdInterceptor implements NestInterceptor {
@@ -15,7 +15,7 @@ export class RequestIdInterceptor implements NestInterceptor {
     const res = context.switchToHttp().getResponse();
 
     // Honor existing request ID or generate a new one
-    const requestId = (req.headers['x-request-id'] as string) || uuidv4();
+    const requestId = (req.headers['x-request-id'] as string) || randomUUID();
     req.headers['x-request-id'] = requestId;
     res.setHeader('x-request-id', requestId);
 
