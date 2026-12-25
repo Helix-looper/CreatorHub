@@ -191,6 +191,37 @@ export class CampaignsService {
     return paginate(data, total, page, limit);
   }
 
+  async findByBrand(brandId: string, query: QueryCampaignsDto) {
+    const { page = 1, limit = 20, search, status, sortBy = 'createdAt', sortOrder = 'desc' } = query;
+    const { skip, take } = getPrismaSkipTake(page, limit);
+
+    const where: Prisma.CampaignWhereInput = {
+      brandId,
+      ...(status && { status }),
+      ...(search && {
+        OR: [
+          { title: { contains: search, mode: 'insensitive' } },
+          { description: { contains: search, mode: 'insensitive' } },
+        ],
+      }),
+    };
+
+    const [data, total] = await Promise.all([
+      this.prisma.campaign.findMany({
+        where,
+        skip,
+        take,
+        orderBy: { [sortBy]: sortOrder },
+        include: {
+          _count: { select: { applications: true } },
+        },
+      }),
+      this.prisma.campaign.count({ where }),
+    ]);
+
+    return paginate(data, total, page, limit);
+  }
+
   // ── Campaign Status Transitions ────────────────────────────────
 
   async publish(brandId: string, campaignId: string) {

@@ -36,6 +36,17 @@ export class CampaignsController {
     return this.campaignsService.findAll(query);
   }
 
+  @Get('my')
+  @Roles(UserRole.BRAND)
+  @ApiBearerAuth('access-token')
+  @ApiOperation({ summary: 'Get all campaigns owned by the authenticated brand' })
+  findMyCampaigns(
+    @CurrentUser('id') brandId: string,
+    @Query() query: QueryCampaignsDto,
+  ) {
+    return this.campaignsService.findByBrand(brandId, query);
+  }
+
   @Public()
   @Get(':id')
   @ApiOperation({ summary: 'Get details of a specific campaign' })
